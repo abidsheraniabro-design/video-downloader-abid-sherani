@@ -1,6 +1,5 @@
 package com.abidsherani.videodownloader.data.repository
 
-import android.util.LruCache
 import com.abidsherani.videodownloader.BuildConfig
 import com.abidsherani.videodownloader.data.local.DownloadDao
 import com.abidsherani.videodownloader.data.local.MetadataCacheEntity
@@ -27,14 +26,18 @@ class VideoRepository @Inject constructor(
     private val downloadDao: DownloadDao,
     private val json: Json
 ) {
-    private val memoryCache = LruCache<String, VideoMetadata>(32)
+    private val memoryCache = object : LinkedHashMap<String, VideoMetadata>(32, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, VideoMetadata>?): Boolean {
+            return size > 32
+        }
+    }
 
     suspend fun inspectUrl(rawInput: String): MetadataResult {
         val parsed = UrlValidator.extractFirstSupportedUrl(rawInput)
             ?: return MetadataResult.InvalidUrl(rawInputHint = rawInput.take(64))
 
         val now = System.currentTimeMillis()
-        memoryCache.get(parsed.canonicalUrl)?.let { cached ->
+        synchronized(memoryCache) { memoryCache[parsed.canonicalUrl] }?.let { cached ->
             if (now - cached.fetchedAtEpochMs < CACHE_TTL_MS) {
                 PrivacyLogger.d("VideoRepo", "Memory cache hit for hash=${PrivacyLogger.hashUrl(parsed.canonicalUrl)}")
                 return MetadataResult.Available(cached)
@@ -47,7 +50,7 @@ class VideoRepository @Inject constructor(
                 if (dto != null) {
                     val mapped = mapResponseToResult(dto, parsed.platform, diskCache.cachedAtMs)
                     if (mapped is MetadataResult.Available) {
-                        memoryCache.put(parsed.canonicalUrl, mapped.metadata)
+                        synchronized(memoryCache) { memoryCache[parsed.canonicalUrl] = mapped.metadata }
                     }
                     return mapped
                 }
@@ -74,7 +77,7 @@ class VideoRepository @Inject constructor(
         val result = mapResponseToResult(body, parsed.platform, now)
 
         if (result is MetadataResult.Available) {
-            memoryCache.put(parsed.canonicalUrl, result.metadata)
+            synchronized(memoryCache) { memoryCache[parsed.canonicalUrl] = result.metadata }
             downloadDao.upsertMetadataCache(
                 MetadataCacheEntity(
                     canonicalUrl = parsed.canonicalUrl,
@@ -87,7 +90,7 @@ class VideoRepository @Inject constructor(
     }
 
     suspend fun clearCache() {
-        memoryCache.evictAll()
+        synchronized(memoryCache) { memoryCache.clear() }
         downloadDao.clearMetadataCache()
     }
 
