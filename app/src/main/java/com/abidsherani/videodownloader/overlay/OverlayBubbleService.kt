@@ -101,7 +101,7 @@ class OverlayBubbleService : Service() {
     @Inject lateinit var prefsRepository: UserPreferencesRepository
 
     private lateinit var windowManager: WindowManager
-    private lateinit var layoutParams: WindowManager.LayoutParams
+    private lateinit var windowLayoutParams: WindowManager.LayoutParams
     private var composeView: ComposeView? = null
     private val serviceLifecycleOwner = ServiceLifecycleOwner()
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -151,7 +151,7 @@ class OverlayBubbleService : Service() {
     }
 
     private fun attachOverlayView() {
-        layoutParams = WindowManager.LayoutParams(
+        windowLayoutParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -181,9 +181,9 @@ class OverlayBubbleService : Service() {
                             scheduleAutoDismiss()
                         },
                         onDrag = { dx, dy ->
-                            layoutParams.x += dx.roundToInt()
-                            layoutParams.y += dy.roundToInt()
-                            runCatching { windowManager.updateViewLayout(this, layoutParams) }
+                            windowLayoutParams.x += dx.roundToInt()
+                            windowLayoutParams.y += dy.roundToInt()
+                            runCatching { windowManager.updateViewLayout(this, windowLayoutParams) }
                         },
                         onSelectAndDownload = { metadata, option ->
                             serviceScope.launch {
@@ -198,7 +198,7 @@ class OverlayBubbleService : Service() {
             }
         }
         composeView = view
-        windowManager.addView(view, layoutParams)
+        windowManager.addView(view, windowLayoutParams)
     }
 
     private fun scheduleAutoDismiss() {
