@@ -19,6 +19,7 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        resourceConfigurations += listOf("en", "ur")
         buildConfigField("String", "API_BASE_URL", "\"https://api.videodownloader.abidsherani.example/v1/\"")
     }
 
@@ -45,10 +46,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-
-    androidResources {
-        localeFilters += listOf("en", "ur")
     }
 }
 
