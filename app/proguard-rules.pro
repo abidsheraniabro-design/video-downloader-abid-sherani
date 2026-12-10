@@ -1,0 +1,3 @@
+-keepattributes *Annotation*,InnerClasses
+-keepclassmembers class com.abidsherani.videodownloader.data.remote.** { *; }
+-dontwarn com.arthenica.ffmpegkit.**

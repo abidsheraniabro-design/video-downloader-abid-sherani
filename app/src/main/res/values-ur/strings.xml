@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Video Downloader by Abid Sherani</string>
+    <string name="splash_developer">Developer: Abid Sherani</string>
+    <string name="about_footer">Video Downloader by Abid Sherani — Developed by Abid Sherani</string>
+
+    <string name="nav_home">ہوم</string>
+    <string name="nav_history">ہسٹری</string>
+    <string name="nav_settings">سیٹنگز</string>
+
+    <string name="home_headline">ڈاؤن لوڈ کے لیے لنک کاپی یا شیئر کریں</string>
+    <string name="home_subtitle">جب ایپ فعال ہو یا شیئر شیٹ کے ذریعے YouTube، Instagram، Facebook اور TikTok کے لنکس خودکار پہچانے جاتے ہیں۔</string>
+    <string name="url_input_label">ویڈیو لنک پیسٹ کریں</string>
+    <string name="url_input_hint">https://youtube.com/watch?v=...</string>
+    <string name="btn_fetch_formats">کوالٹی حاصل کریں</string>
+    <string name="btn_paste_clipboard">پیسٹ</string>
+
+    <string name="clipboard_status_active">فورگراؤنڈ کلپ بورڈ ڈیٹیکشن فعال ہے</string>
+    <string name="error_invalid_url">براہ کرم YouTube، Instagram، Facebook یا TikTok کا درست لنک درج کریں۔</string>
+    <string name="error_not_supported_permission">سپورٹڈ نہیں / اجازت درکار ہے۔ پلیٹ فارم کی اجازت کے بغیر یہ میڈیا ڈاؤن لوڈ نہیں کیا جا سکتا۔</string>
+    <string name="error_network_retry">معلومات حاصل کرنے میں نیٹ ورک کی خرابی۔ براہ کرم دوبارہ کوشش کریں۔</string>
+
+    <string name="bubble_title_loading">ویڈیو کی معلومات حاصل کی جا رہی ہیں…</string>
+    <string name="bubble_select_quality">دستیاب کوالٹی منتخب کریں</string>
+    <string name="bubble_video_section">ویڈیو</string>
+    <string name="bubble_audio_section">MP3 آڈیو</string>
+    <string name="bubble_download">ڈاؤن لوڈ</string>
+    <string name="bubble_dismiss">بند کریں</string>
+    <string name="bubble_est_size">اندازاً سائز: %1$s</string>
+
+    <string name="onboarding_title">فوری ڈاؤن لوڈ ببل فعال کریں</string>
+    <string name="onboarding_overlay_title">دیگر ایپس کے اوپر دکھائیں</string>
+    <string name="onboarding_overlay_desc">لنک کاپی یا شیئر کرنے پر فلوٹنگ ڈاؤن لوڈ ببل دکھانے کے لیے ضروری ہے۔</string>
+    <string name="onboarding_notif_title">ڈاؤن لوڈ نوٹیفیکیشنز</string>
+    <string name="onboarding_notif_desc">ڈاؤن لوڈ کی رفتار، پاز/ریزیوم اور MP3 تبدیلی کی اطلاع دکھاتا ہے۔</string>
+    <string name="onboarding_grant">اجازت دیں</string>
+    <string name="onboarding_granted">اجازت مل گئی</string>
+    <string name="onboarding_continue">جاری رکھیں</string>
+
+    <string name="notif_channel_downloads">ڈاؤن لوڈز</string>
+    <string name="notif_channel_bubble">فلوٹنگ ببل سروس</string>
+    <string name="notif_bubble_running">ڈاؤن لوڈ ببل تیار ہے</string>
+    <string name="notif_downloading">ڈاؤن لوڈ جاری ہے (%1$d%%)</string>
+    <string name="notif_converting_mp3">MP3 میں تبدیل کیا جا رہا ہے (%1$d%%)</string>
+    <string name="notif_completed">Downloads میں محفوظ ہو گیا</string>
+    <string name="notif_paused">ڈاؤن لوڈ روک دیا گیا</string>
+    <string name="notif_failed">ڈاؤن لوڈ ناکام ہو گیا</string>
+    <string name="action_pause">روکیں</string>
+    <string name="action_resume">جاری رکھیں</string>
+    <string name="action_cancel">منسوخ کریں</string>
+
+    <string name="history_empty">ابھی کوئی ڈاؤن لوڈ نہیں ہے</string>
+    <string name="history_filter_all">سب</string>
+    <string name="history_filter_video">ویڈیو</string>
+    <string name="history_filter_audio">MP3</string>
+    <string name="history_retry">دوبارہ کوشش</string>
+    <string name="history_delete">حذف کریں</string>
+
+    <string name="settings_language">زبان</string>
+    <string name="settings_lang_english">English</string>
+    <string name="settings_lang_urdu">اردو (Urdu)</string>
+    <string name="settings_theme">ظاہری شکل</string>
+    <string name="settings_theme_system">سسٹم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تاریک</string>
+    <string name="settings_overlay_perm">فلوٹنگ ببل کی اجازت</string>
+    <string name="settings_clear_cache">معلومات کا کیش صاف کریں</string>
+    <string name="settings_cache_cleared">کیش صاف کر دیا گیا</string>
+    <string name="settings_about">تعارف</string>
+</resources>
